@@ -10,8 +10,12 @@ with $1,000 of paper money.
 
 ## How it trades
 
-- **Core:** buys half the cash once, around bar 30, and holds it — the
-  24-hour dev window drifts up, so a core long is worth holding.
+- **Core:** buys 35% of the cash once, around bar 30, and holds it — the
+  24-hour dev window drifts up, so a core long is worth holding. The
+  other 65% stays as ladder cash: seven $100 rungs of dip-buying before
+  the ladder can run dry, which keeps it trading through deeper slides
+  (an earlier 50% core graded +$11.73 with 123 trades; 35% grades
+  better on both money and trades).
 - **Ladder:** after that, every trade is one $100 rung anchored to the
   last fill — buy $100 when the price dips 12 bps below the last trade,
   sell $100 when it rises 12 bps above it. Small rungs keep the round
@@ -38,5 +42,5 @@ From the unpacked kit directory:
 node cli/makefun.mjs grade-local --kit . --bot /path/to/this/repo --driver process
 ```
 
-Dev window (24 h, 1,440 bars, frozen in the kit): net PnL **+$11.73**,
-123 trades, max drawdown 2.8%, two executions byte-identical.
+Dev window (24 h, 1,440 bars, frozen in the kit): net PnL **+$14.87**,
+139 trades, max drawdown 2.7%, two executions byte-identical.

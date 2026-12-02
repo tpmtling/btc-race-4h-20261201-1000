@@ -3,7 +3,7 @@
 // Idea (from the dev window's own bars): 1-minute momentum does not persist
 // and 30-minute momentum does not persist either, but the price keeps wiggling
 // a dozen basis points around wherever it is, and the 24-hour drift is up.
-// So: buy half the cash once the window is under way, then keep a ladder
+// So: buy a core slice once the window is under way, then keep a ladder
 // anchored to the last fill - buy $100 every time the price dips 12 bps
 // below the last trade, sell $100 every time it rises 12 bps above it.
 // Small orders keep the round-trip cost near 13 bps (fee 4 + slippage 2 +
@@ -22,8 +22,8 @@ const SYMBOL = 'CBBTC';
 const STEP_BPS = 12n;
 // One ladder rung, in micro-USDC ($100).
 const RUNG = 100_000_000n;
-// Core position: half the starting cash, bought once near the open.
-const CORE_PCT = 50n;
+// Core position: 35% of the starting cash, bought once near the open.
+const CORE_PCT = 35n;
 // Bar at which the core buy is decided (the sim graded bar 30).
 const CORE_BAR = 30;
 // Largest slippage tolerated, in bps (a 1-minute move over 5% is unheard of
@@ -62,7 +62,7 @@ await runBars({
     const heldValue = state.value(SYMBOL, heldQty, close);
     const equity = state.equity;
 
-    // Core buy once, near the open, at half the cash.
+    // Core buy once, near the open, at 35% of the cash.
     if (!coreBought && state.seq >= CORE_BAR && heldQty === 0n) {
       const notional = (state.cash * CORE_PCT) / 100n;
       if (notional >= MIN_NOTIONAL) {
